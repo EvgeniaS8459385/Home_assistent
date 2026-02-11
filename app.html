@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Экран «Этажи»</title>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body class="app">
+  
+  <main class="container stack-xl">
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="hero__title">Гостиная</div>
+        <div class="hero__row">
+          <div class="avatars" aria-label="People">
+            <div class="avatar avatar--a" aria-hidden="true"></div>
+            <div class="avatar avatar--b" aria-hidden="true"></div>
+          </div>
+          <div class="hero__actions">
+            <button class="btn btn--icon btn--ghost heroBtn" aria-label="Add">
+              <img class="ico" src="img/icons/icon-1.png" alt="" aria-hidden="true">
+            </button>
+            <button class="btn btn--icon btn--ghost heroBtn" aria-label="Camera">
+              <img class="ico" src="img/icons/icon-2.png" alt="" aria-hidden="true">
+            </button>
+            <button class="btn btn--icon btn--ghost heroBtn" aria-label="Shield">
+              <img class="ico" src="img/icons/icon-3.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--flat">
+      <div class="quickRow" role="list" aria-label="Quick actions">
+        <article class="qaCard" data-qa="away" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-4.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">Ушли из дома</div>
+        </article>
+
+        <article class="qaCard qaCard--active" data-qa="home" tabindex="0" role="button" aria-pressed="true">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-4.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">Пришли домой</div>
+        </article>
+
+        <article class="qaCard" data-qa="doorActive" data-open-modal="#doorSheet" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-5.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text"><span data-dooractive-text>Активировать дверь</span></div>
+        </article>
+
+        <article class="qaCard" data-qa="doorLock" data-open-modal="#doorSheet" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-6.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text"><span data-doorlock-text>Заблокировать дверь</span></div>
+        </article>
+
+        <article class="qaCard" data-qa="yardLight" data-open-modal="#yardLightSheet" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-7.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">Освещение во дворе</div>
+        </article>
+
+        <article class="qaCard" data-qa="gateLock" data-open-modal="#gateLockSheet" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-8.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">Заблокировать ворота</div>
+        </article>
+
+        <article class="qaCard qaCard--warm" data-qa="kidsComfort1" data-open-modal="#kidsComfortSheet" data-room="1" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">«Комфорт» в детской №1 — <span data-comfort-card-value="1">22</span>°C</div>
+        </article>
+
+        <article class="qaCard qaCard--warm" data-qa="kidsComfort2" data-open-modal="#kidsComfortSheet" data-room="2" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">«Комфорт» в детской №2 — <span data-comfort-card-value="2">22</span>°C</div>
+        </article>
+
+        <article class="qaCard qaCard--warm" data-qa="kidsComfort3" data-open-modal="#kidsComfortSheet" data-room="3" tabindex="0" role="button" aria-pressed="false">
+          <div class="qaCard__icon">
+            <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+          </div>
+          <div class="qaCard__text">«Комфорт» в детской №3 — <span data-comfort-card-value="3">22</span>°C</div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="segmented segmented--large" data-segmented data-screen-tabs>
+        <button class="segmented__item is-active" data-tab="floor1">Первый этаж</button>
+        <button class="segmented__item" data-tab="floor2">Второй этаж</button>
+        <button class="segmented__item" data-tab="yard">Дворовая территория</button>
+      </div>
+    </section>
+
+    <section class="stack-lg">
+      <div class="sectionTitle">Климат</div>
+
+      <div class="grid3" data-floor="floor1">
+        <div class="card card--compact">
+          <div class="card__row">
+            <div class="chip chip--icon" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div class="stack-xs">
+              <div class="title-sm">Радиатор</div>
+              <div class="muted">Кладовая</div>
+            </div>
+            <button class="btn btn--icon btn--ghost" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="card__row">
+            <div class="stepper stepper--wide" data-stepper data-min="10" data-max="30" data-value="24">
+              <button class="stepper__btn" data-stepper-dec>−</button>
+              <div class="stepper__value"><span data-stepper-value>24</span>°C</div>
+              <button class="stepper__btn" data-stepper-inc>+</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card__row">
+            <div class="chip chip--icon chip--active" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div class="stack-xs">
+              <div class="title-sm">Радиатор</div>
+              <div class="muted">Гардероб</div>
+            </div>
+            <button class="btn btn--icon btn--ghost" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="card__row">
+            <div class="stepper stepper--wide" data-stepper data-min="10" data-max="30" data-value="24">
+              <button class="stepper__btn" data-stepper-dec>−</button>
+              <div class="stepper__value"><span data-stepper-value>24</span>°C</div>
+              <button class="stepper__btn" data-stepper-inc>+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="thermo" data-thermo data-min="10" data-max="30" data-value="20" data-color="#6c6c78">
+          <div class="thermo__top">
+            <div class="chip chip--icon" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div>
+              <div class="title-sm">Конвектор</div>
+              <div class="muted">Гостиная</div>
+            </div>
+            <button class="btn btn--icon btn--ghost thermo__menu" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+
+          <div class="thermo__valueBox">
+            <div class="thermo__dial" aria-hidden="true"></div>
+            <div class="thermo__big"><span data-thermo-value>20</span><span class="thermo__unit">°C</span></div>
+            <div class="thermo__sub"><span data-thermo-sub>22</span>°C</div>
+          </div>
+
+          <div class="thermo__bottom">
+            <span class="muted">10°C</span>
+            <div class="stepper">
+              <button class="stepper__btn" data-thermo-dec aria-label="Уменьшить">−</button>
+              <button class="stepper__btn" data-thermo-inc aria-label="Увеличить">+</button>
+            </div>
+            <span class="muted">30°C</span>
+          </div>
+
+          <input class="thermo__range" type="range" min="10" max="30" value="20" step="1" aria-label="Температура"/>
+        </div>
+
+        <div class="thermo" data-thermo data-min="10" data-max="30" data-value="20" data-color="#e5552f">
+          <div class="thermo__top">
+            <div class="chip chip--icon chip--active" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div>
+              <div class="title-sm">Конвектор</div>
+              <div class="muted">Гостевая спальня</div>
+            </div>
+            <button class="btn btn--icon btn--ghost thermo__menu" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+
+          <div class="thermo__valueBox">
+            <div class="thermo__dial" aria-hidden="true"></div>
+            <div class="thermo__big"><span data-thermo-value>20</span><span class="thermo__unit">°C</span></div>
+            <div class="thermo__sub"><span data-thermo-sub>22</span>°C</div>
+          </div>
+
+          <div class="thermo__bottom">
+            <span class="muted">10°C</span>
+            <div class="stepper">
+              <button class="stepper__btn" data-thermo-dec aria-label="Уменьшить">−</button>
+              <button class="stepper__btn" data-thermo-inc aria-label="Увеличить">+</button>
+            </div>
+            <span class="muted">30°C</span>
+          </div>
+
+          <input class="thermo__range" type="range" min="10" max="30" value="20" step="1" aria-label="Температура"/>
+        </div>
+      </div>
+
+      <div class="grid3 is-hidden" data-floor="floor2">
+        <div class="thermo" data-thermo data-min="10" data-max="30" data-value="20" data-color="#6c6c78">
+          <div class="thermo__top">
+            <div class="chip chip--icon" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div>
+              <div class="title-sm">Конвектор</div>
+              <div class="muted">Гостиная</div>
+            </div>
+            <button class="btn btn--icon btn--ghost thermo__menu" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+
+          <div class="thermo__valueBox">
+            <div class="thermo__dial" aria-hidden="true"></div>
+            <div class="thermo__big"><span data-thermo-value>20</span><span class="thermo__unit">°C</span></div>
+            <div class="thermo__sub"><span data-thermo-sub>22</span>°C</div>
+          </div>
+
+          <div class="thermo__bottom">
+            <span class="muted">10°C</span>
+            <div class="stepper">
+              <button class="stepper__btn" data-thermo-dec aria-label="Уменьшить">−</button>
+              <button class="stepper__btn" data-thermo-inc aria-label="Увеличить">+</button>
+            </div>
+            <span class="muted">30°C</span>
+          </div>
+
+          <input class="thermo__range" type="range" min="10" max="30" value="20" step="1" aria-label="Температура"/>
+        </div>
+
+        <div class="card card--compact">
+          <div class="card__row">
+            <div class="chip chip--icon" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div class="stack-xs">
+              <div class="title-sm">Радиатор</div>
+              <div class="muted">Кладовая</div>
+            </div>
+            <button class="btn btn--icon btn--ghost" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="card__row">
+            <div class="stepper stepper--wide" data-stepper data-min="10" data-max="30" data-value="24">
+              <button class="stepper__btn" data-stepper-dec>−</button>
+              <div class="stepper__value"><span data-stepper-value>24</span>°C</div>
+              <button class="stepper__btn" data-stepper-inc>+</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card__row">
+            <div class="chip chip--icon chip--active" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div class="stack-xs">
+              <div class="title-sm">Радиатор</div>
+              <div class="muted">Гардероб</div>
+            </div>
+            <button class="btn btn--icon btn--ghost" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="card__row">
+            <div class="stepper stepper--wide" data-stepper data-min="10" data-max="30" data-value="24">
+              <button class="stepper__btn" data-stepper-dec>−</button>
+              <div class="stepper__value"><span data-stepper-value>24</span>°C</div>
+              <button class="stepper__btn" data-stepper-inc>+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="thermo" data-thermo data-min="10" data-max="30" data-value="20" data-color="#e5552f">
+          <div class="thermo__top">
+            <div class="chip chip--icon chip--active" data-chip-toggle tabindex="0" role="button">
+              <img class="ico" src="img/icons/icon-9.png" alt="" aria-hidden="true">
+            </div>
+            <div>
+              <div class="title-sm">Конвектор</div>
+              <div class="muted">Гостевая спальня</div>
+            </div>
+            <button class="btn btn--icon btn--ghost thermo__menu" aria-label="Menu">
+              <img class="ico" src="img/icons/icon-10.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+
+          <div class="thermo__valueBox">
+            <div class="thermo__dial" aria-hidden="true"></div>
+            <div class="thermo__big"><span data-thermo-value>20</span><span class="thermo__unit">°C</span></div>
+            <div class="thermo__sub"><span data-thermo-sub>22</span>°C</div>
+          </div>
+
+          <div class="thermo__bottom">
+            <span class="muted">10°C</span>
+            <div class="stepper">
+              <button class="stepper__btn" data-thermo-dec aria-label="Уменьшить">−</button>
+              <button class="stepper__btn" data-thermo-inc aria-label="Увеличить">+</button>
+            </div>
+            <span class="muted">30°C</span>
+          </div>
+
+          <input class="thermo__range" type="range" min="10" max="30" value="20" step="1" aria-label="Температура"/>
+        </div>
+      </div>
+
+  <div class="overlay overlay--sheet" id="doorSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet__grab" aria-hidden="true"></div>
+
+      <div class="sheet__list stack-md">
+        <div class="title-md">Входная дверь</div>
+
+        <label class="switch" data-switch>
+          <input type="checkbox" data-door-power checked>
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="muted"><span data-door-power-text>Активна</span></span>
+        </label>
+
+        <label class="switch" data-switch>
+          <input type="checkbox" data-door-lock checked>
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="muted"><span data-door-lock-text>Заблокирована</span></span>
+        </label>
+
+        <div class="muted"></div>
+
+        <div class="row gap-md" style="justify-content: flex-end;">
+          <button class="btn btn--secondary" data-close-modal>Готово</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="overlay overlay--sheet" id="kidsComfortSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet__grab" aria-hidden="true"></div>
+
+      <div class="sheet__list stack-md">
+        <div class="title-md">«Комфорт» — детская №<span data-comfort-room-title>1</span></div>
+
+        <div class="stack-xs">
+          <div class="row" style="justify-content: space-between;">
+            <div class="muted">Температура</div>
+            <div class="title-sm"><span data-comfort-value>22</span>°C</div>
+          </div>
+
+          <input class="simpleRange" type="range" min="16" max="28" value="22" step="1" data-comfort-range aria-label="Температура в детской">
+        </div>
+
+        <div class="muted"></div>
+
+        <div class="row gap-md" style="justify-content: flex-end;">
+          <button class="btn btn--secondary" data-close-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay overlay--sheet" id="yardLightSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet__grab" aria-hidden="true"></div>
+
+      <div class="sheet__list stack-md">
+        <div class="title-md">Освещение во дворе</div>
+
+        <label class="switch" data-switch>
+          <input type="checkbox" data-yardlight-power checked>
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="muted">Включено</span>
+        </label>
+
+        <div class="stack-xs">
+          <div class="row" style="justify-content: space-between;">
+            <div class="muted">Яркость</div>
+            <div class="title-sm"><span data-yardlight-value>60</span>%</div>
+          </div>
+          <input class="simpleRange" type="range" min="0" max="100" value="60" step="1" data-yardlight-range aria-label="Яркость освещения во дворе">
+        </div>
+
+        <div class="row gap-md" style="justify-content: flex-end;">
+          <button class="btn btn--secondary" data-close-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay overlay--sheet" id="gateLockSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet__grab" aria-hidden="true"></div>
+
+      <div class="sheet__list stack-md">
+        <div class="title-md">Ворота</div>
+
+        <label class="switch" data-switch>
+          <input type="checkbox" data-gatelock checked>
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="muted"><span data-gatelock-text>Заблокировано</span></span>
+        </label>
+
+        <div class="muted"></div>
+
+        <div class="row gap-md" style="justify-content: flex-end;">
+          <button class="btn btn--secondary" data-close-modal>Готово</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
